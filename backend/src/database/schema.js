@@ -1,7 +1,9 @@
+import { println } from "#utils/logger.js";
 import db from "./database.js";
 
 const initializeSchema = async () => {
-    await db.query(`
+  await db.query(`
+        -- gateways
         CREATE TABLE IF NOT EXISTS gateways (
             id TEXT PRIMARY KEY NOT NULL,
             name TEXT NOT NULL,
@@ -23,17 +25,28 @@ const initializeSchema = async () => {
                     'PUT',
                     'PATCH',
                     'DELETE'
-                ))
+                )),
+
+            is_active BOOLEAN DEFAULT FALSE,
+            scan_count INTEGER DEFAULT 0
+        );
+
+        -- account tokens
+        CREATE TABLE IF NOT EXISTS tokens (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            token TEXT NOT NULL,
+            ip TEXT NOT NULL,
+            username TEXT NOT NULL
         );
     `);
 
-    const result = await db.query(`
+  const result = await db.query(`
         SELECT tablename
         FROM pg_tables
         WHERE schemaname = 'public';
     `);
 
-    console.log("Database tables:", result.rows);
+  println("Registered database tables:", result.rows);
 };
 
 export default initializeSchema;

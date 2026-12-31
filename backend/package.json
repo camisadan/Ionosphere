@@ -2,6 +2,13 @@
   "name": "backend",
   "version": "1.0.0",
   "private": true,
+  "type": "commonjs",
+  "imports": {
+    "#server/*": "./src/server/*",
+    "#routes/*": "./src/server/routes/*",
+    "#database/*": "./src/server/database/*",
+    "#utils/*": "./src/server/utils/*"
+  },
   "scripts": {
     "dev": "nodemon src/index.js",
     "start": "node src/index.js"
@@ -9,9 +16,11 @@
   "dependencies": {
     "@fastify/cors": "^11.0.1",
     "dotenv": "^16.4.7",
-    "fastify": "^5.2.1"
+    "fastify": "^5.2.1",
+    "pg": "^8.23.1"
   },
   "devDependencies": {
+    "@types/pg": "^8.23.1",
     "nodemon": "^3.1.10"
   }
 }

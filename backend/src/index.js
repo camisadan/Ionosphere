@@ -1,14 +1,13 @@
 const Fastify = require("fastify");
+const { errorln, criticalln } = require("#utils/logger");
+const routes = require("#routes");
 
 const app = Fastify({
     logger: true
 });
 
-app.get("/api", async (request, reply) => {
-    return {
-        message: "Hello from Ionosphere! Olmac is a BNS"
-    };
-});
+// register routes
+app.register(routes, { prefix: "/api" });
 
 const start = async () => {
     try {
@@ -18,6 +17,7 @@ const start = async () => {
         });
     } catch (err) {
         app.log.error(err);
+        criticalln(`Fastify encountered error and needs to quit! ${err}`);
         process.exit(1);
     }
 };

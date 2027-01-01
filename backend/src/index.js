@@ -17,7 +17,7 @@ Fastify.register(jwt, {
     signed: false,
   },
 });
-await fastify.register(cookie);
+await Fastify.register(cookie);
 
 // register routes
 app.register(routes, { prefix: "/api" });

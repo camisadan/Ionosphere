@@ -1,5 +1,6 @@
 import { getEnv } from "#server/config";
 import { saveToken } from "#server/database/queries/tokens";
+import { criticalln } from "#server/utils/logger";
 let jwtExpiry = null;
 
 export default async function auth(fastify) {
@@ -21,8 +22,21 @@ export default async function auth(fastify) {
       }
 
       const { username, password } = body;
+      const adminPassword = getEnv("ADMIN_PASSWORD");
 
-      if (username == "admin" && password == getEnv("ADMIN_PASSWORD")) {
+      if (adminPassword == null) {
+        criticalln(
+          'Key inside .env named "ADMIN_PASSWORD" missing! Update the .env then restart the server.',
+        );
+
+        return reply.code(500).send({
+          success: false,
+          message:
+            "Misconfigured administrator credentials. Check the server logs.",
+        });
+      }
+
+      if (username == "admin" && password == adminPassword) {
         const token = await reply.jwtSign(
           {
             username: body.username,

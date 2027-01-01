@@ -5,7 +5,7 @@ const initializeSchema = async () => {
   await db.query(`
         -- gateways
         CREATE TABLE IF NOT EXISTS gateways (
-            id TEXT PRIMARY KEY NOT NULL,
+            id TEXT PRIMARY KEY,
             name TEXT NOT NULL,
             comment TEXT DEFAULT NULL,
             redirect TEXT NOT NULL,
@@ -28,8 +28,18 @@ const initializeSchema = async () => {
                 )),
 
             is_active BOOLEAN DEFAULT FALSE,
-            scan_count INTEGER DEFAULT 0
+            scan_count INTEGER DEFAULT 0,
+            deleted BOOLEAN NOT NULL DEFAULT FALSE
         );
+
+        -- gateway visits
+        CREATE TABLE IF NOT EXISTS visits (
+            id TEXT PRIMARY KEY,
+            gateway_name TEXT NOT NULL,
+            ip_address TEXT DEFAULT NULL,
+            location TEXT DEFAULT NULL,
+            user_agent TEXT DEFAULT NULL,
+        )
     `);
 
   const result = await db.query(`

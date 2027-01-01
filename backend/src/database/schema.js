@@ -30,14 +30,6 @@ const initializeSchema = async () => {
             is_active BOOLEAN DEFAULT FALSE,
             scan_count INTEGER DEFAULT 0
         );
-
-        -- account tokens
-        CREATE TABLE IF NOT EXISTS tokens (
-            id INTEGER PRIMARY KEY AUTOINCREMENT,
-            token TEXT NOT NULL,
-            ip TEXT NOT NULL,
-            username TEXT NOT NULL
-        );
     `);
 
   const result = await db.query(`

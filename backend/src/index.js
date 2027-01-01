@@ -1,5 +1,6 @@
 import Fastify from "fastify";
 import jwt from "@fastify/jwt";
+import cookie from "@fastify/cookie";
 import { criticalln } from "#utils/logger";
 import routes from "#routes";
 import { getEnv } from "./config";
@@ -11,7 +12,12 @@ const app = Fastify({
 
 Fastify.register(jwt, {
   secret: getEnv("JWT_SECRET", "INvaLiDjWtInpuT!.LetSUseAdefAulT."),
+  cookie: {
+    cookieName: "access_token",
+    signed: false,
+  },
 });
+await fastify.register(cookie);
 
 // register routes
 app.register(routes, { prefix: "/api" });

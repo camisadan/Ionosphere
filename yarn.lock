@@ -47,6 +47,14 @@
     ajv-formats "^3.0.1"
     fast-uri "^4.0.0"
 
+"@fastify/cookie@^11.1.6":
+  version "11.1.6"
+  resolved "https://registry.yarnpkg.com/@fastify/cookie/-/cookie-11.1.6.tgz#e743993b98709d5d2ddcdacbfd7c865465c90c0c"
+  integrity sha512-qrbeQYm1FFLKdyEz810EceVcm5SpAZIWKLFfJJlhYvsUZTlbPbBiSXSWyt5aF/tBo9yy63SojZ3dU/vJ14BSWw==
+  dependencies:
+    cookie "^2.0.0"
+    fastify-plugin "^6.0.0"
+
 "@fastify/cors@^11.0.1":
   version "11.4.3"
   resolved "https://registry.yarnpkg.com/@fastify/cors/-/cors-11.4.3.tgz#56418e5cdd01723227a1c209593c965d5bf6114f"

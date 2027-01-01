@@ -42,7 +42,7 @@ export default async function auth(fastify) {
             username: body.username,
           },
           {
-            expiresIn: "jwtExpiry",
+            expiresIn: jwtExpiry,
           },
         );
 

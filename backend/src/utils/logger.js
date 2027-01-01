@@ -1,3 +1,4 @@
+import { getEnv } from "#server/config";
 import { getTimestamp } from "./date.js";
 import path from "node:path";
 import { inspect } from "node:util";
@@ -11,6 +12,8 @@ const BLUE = "\x1b[34m";
 const MAGENTA = "\x1b[35m";
 const CYAN = "\x1b[36m";
 const GRAY = "\x1b[90m";
+
+let debugEnabled = null;
 
 function getCallerFile() {
   const stack = new Error().stack;
@@ -46,6 +49,19 @@ function formatArgs(...args) {
 }
 
 function log(message, level) {
+  // if the log level is debug
+  if (level == "DEBUG") {
+    // update debugEnabled value if its missing
+    if (debugEnabled == null) {
+      debugEnabled = getEnv("DEBUG");
+    }
+
+    // if debug is not true, do not log
+    if (debugEnabled != true) {
+      return;
+    }
+  }
+
   if (message == null || message === "") {
     console.log(); // empty line
     return;

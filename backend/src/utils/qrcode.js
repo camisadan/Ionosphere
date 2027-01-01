@@ -1,9 +1,9 @@
 import QRCode from "qrcode";
-import { warnln } from "./logger";
+import { debugln } from "./logger";
 
 export async function generateQRCode(toEncode) {
   if (toEncode == null || String(toEncode).trim().toLowerCase() == "") {
-    warnln("Attempt to generate invalid QR code");
+    debugln("Attempt to generate invalid QR code");
     return null;
   }
 
